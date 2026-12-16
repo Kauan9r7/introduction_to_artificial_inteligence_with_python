@@ -33,6 +33,7 @@ class Minesweeper():
         # At first, player has found no mines
         self.mines_found = set()
 
+
     def print(self):
         """
         Prints a text-based representation
@@ -48,9 +49,11 @@ class Minesweeper():
             print("|")
         print("--" * self.width + "-")
 
+
     def is_mine(self, cell):
         i, j = cell
         return self.board[i][j]
+
 
     def nearby_mines(self, cell):
         """
@@ -77,6 +80,7 @@ class Minesweeper():
 
         return count
 
+
     def won(self):
         """
         Checks if all mines have been flagged.
@@ -95,11 +99,14 @@ class Sentence():
         self.cells = set(cells)
         self.count = count
 
+
     def __eq__(self, other):
         return self.cells == other.cells and self.count == other.count
 
+
     def __str__(self):
         return f"{self.cells} = {self.count}"
+
 
     def known_mines(self):
         """
@@ -110,6 +117,7 @@ class Sentence():
         else:
             return set()
 
+
     def known_safes(self):
         """
         Returns the set of all cells in self.cells known to be safe.
@@ -119,6 +127,7 @@ class Sentence():
         else:
             return set()
 
+
     def mark_mine(self, cell):
         """
         Updates internal knowledge representation given the fact that
@@ -127,6 +136,7 @@ class Sentence():
         if cell in self.cells:
             self.cells.remove(cell)
             self.count -= 1
+
 
     def mark_safe(self, cell):
         """
@@ -162,6 +172,7 @@ class MinesweeperAI():
                 set_mapa.add((i,j))
         self.knowledge.append(Sentence(set_mapa,mines))
 
+
     def mark_mine(self, cell):
         """
         Marks a cell as a mine, and updates all knowledge
@@ -171,6 +182,7 @@ class MinesweeperAI():
         for sentence in self.knowledge:
             sentence.mark_mine(cell)
 
+
     def mark_safe(self, cell):
         """
         Marks a cell as safe, and updates all knowledge
@@ -179,6 +191,7 @@ class MinesweeperAI():
         self.safes.add(cell)
         for sentence in self.knowledge:
             sentence.mark_safe(cell)
+
 
     def add_knowledge(self, cell, count):
         """
@@ -243,6 +256,7 @@ class MinesweeperAI():
 
             self.knowledge = [s for s in self.knowledge if s.cells != set()]
 
+
     def make_safe_move(self):
         """
         Returns a safe cell to choose on the Minesweeper board.
@@ -261,6 +275,7 @@ class MinesweeperAI():
                 return cell
         return None
 
+
     def make_random_move(self):
         """
         Returns a move to make on the Minesweeper board.
@@ -269,10 +284,13 @@ class MinesweeperAI():
             2) are not known to be mines
         """
 
+        all_possible_moves = []
         for i in range(self.height):
             for j in range(self.width):
                 if (i,j) not in self.moves_made and (i,j) not in self.mines:
-                        return (i,j)
+                    all_possible_moves.append((i, j))
+        return random.choice(all_possible_moves)
+
 
     def infer_generic_intersections(self):
         """

@@ -1,6 +1,7 @@
 # Course
 pygame-ce>=2.5.8
 pgmpy>=1.0.0
+Pillow >= 13.0.0
 
 # Core Scientific & AI Libraries
 numpy>=2.5.5
